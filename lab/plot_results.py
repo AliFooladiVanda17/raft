@@ -39,6 +39,7 @@ STYLE = """
   .ring { stroke: #fcfcfb; }
   .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
   .dash { stroke-dasharray: 4 4; }
+  .bandfill { fill: #898781; fill-opacity: 0.10; }
   text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; }
   .title { font-size: 14px; font-weight: 600; }
   @media (prefers-color-scheme: dark) {
@@ -73,6 +74,10 @@ def parse_log(path: Path) -> dict:
     return {"samples": samples, "seconds": total}
 
 
+def end_label(v: float, unit: str) -> str:
+    return f"{v / 1e6:.1f}M" if unit == "M" else f"{v:,.0f}"
+
+
 def nice_step(span: float, target: int = 5) -> float:
     raw = span / target
     mag = 10 ** len(str(int(raw))) / 10 if raw >= 1 else 0.1
@@ -90,7 +95,7 @@ def fmt(v: float, unit: str) -> str:
     return f"{v:g}"
 
 
-def line_chart(title, desc, series, xlabel, ylabel, yunit, out, notes=()):
+def line_chart(title, desc, series, xlabel, ylabel, yunit, out, notes=(), band=None):
     """series: list of (label, [(x, y)], slot, dashed)."""
     W, H, L, R, T, B = 720, 380, 70, 150, 70, 50
     xs = [x for _, pts, _, _ in series for x, _ in pts]
@@ -122,6 +127,10 @@ def line_chart(title, desc, series, xlabel, ylabel, yunit, out, notes=()):
     while x <= xmax + 1e-9:
         o.append(f'<text class="muted" x="{sx(x):.1f}" y="{T + ph + 18}" text-anchor="middle">{x:g}</text>')
         x += xstep
+    if band:
+        lo, hi, label = band
+        o.append(f'<rect class="bandfill" x="{L}" y="{sy(hi):.1f}" width="{pw}" height="{sy(lo) - sy(hi):.1f}"/>')
+        o.append(f'<text class="muted" x="{L + pw * 0.45:.1f}" y="{sy(hi) + 16:.1f}">{label}</text>')
     o.append(f'<line class="axis" x1="{L}" y1="{T + ph}" x2="{L + pw}" y2="{T + ph}"/>')
     o.append(f'<text class="muted" x="{L + pw / 2}" y="{H - 10}" text-anchor="middle">{xlabel}</text>')
     o.append(f'<text class="muted" x="16" y="{T + ph / 2}" text-anchor="middle" transform="rotate(-90 16 {T + ph / 2})">{ylabel}</text>')
@@ -130,92 +139,113 @@ def line_chart(title, desc, series, xlabel, ylabel, yunit, out, notes=()):
         o.append(f'<path class="line s{slot}{" dash" if dashed else ""}" d="{d}"/>')
         ex, ey = pts[-1]
         o.append(f'<circle class="f{slot} ring" stroke-width="2" cx="{sx(ex):.1f}" cy="{sy(ey):.1f}" r="4"/>')
-        o.append(f'<text class="ink2" x="{sx(ex) + 8:.1f}" y="{sy(ey) + 4:.1f}">{label}: {fmt(ey, yunit)}</text>')
+        o.append(f'<text class="ink2" x="{sx(ex) + 8:.1f}" y="{sy(ey) + 4:.1f}">{label}: {end_label(ey, yunit)}</text>')
     for i, note in enumerate(notes):
-        o.append(f'<text class="muted" x="{L + pw + 8}" y="{T + ph - 30 + 14 * i}">{note}</text>')
+        o.append(f'<text class="muted" x="{L + pw + 8}" y="{T + ph - 110 + 14 * i}">{note}</text>')
     o.append("</svg>")
     out.write_text("\n".join(o) + "\n", encoding="utf-8")
 
 
-def bar_chart(title, desc, bars, ylabel, out):
-    """bars: list of (label, seconds). One series, so no legend; values labelled on bars."""
-    W, H, L, R, T, B = 720, 320, 70, 30, 50, 60
-    ymax = max(v for _, v in bars)
+def bar_chart(title, desc, groups, series_labels, ylabel, out):
+    """groups: list of (label, [value or None per series]). >= 2 series get a legend."""
+    W, H, L, R, T, B = 720, 340, 70, 30, 70, 60
+    vals = [v for _, vs in groups for v in vs if v is not None]
+    ymax = max(vals)
     ystep = nice_step(ymax)
     ymax = ystep * -(-ymax // ystep)
     pw, ph = W - L - R, H - T - B
     sy = lambda y: T + ph * (1 - y / ymax)
-    slot_w = pw / len(bars)
-    bw = min(64, slot_w * 0.5)
+    n = len(series_labels)
+    slot_w = pw / len(groups)
+    bw = min(44, slot_w * 0.7 / n)
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">',
          f"<title id='t'>{title}</title><desc id='d'>{desc}</desc><style>{STYLE}</style>",
          f'<rect class="surface" width="{W}" height="{H}" rx="8"/>',
          f'<text class="title ink" x="{L}" y="24">{title}</text>']
+    if n >= 2:
+        lx = L
+        for k, label in enumerate(series_labels):
+            o.append(f'<rect class="f{k + 1}" x="{lx}" y="38" width="12" height="12" rx="2"/>')
+            o.append(f'<text class="ink2" x="{lx + 18}" y="48">{label}</text>')
+            lx += 36 + 7 * len(label)
     y = 0.0
     while y <= ymax + 1e-9:
         o.append(f'<line class="grid" x1="{L}" y1="{sy(y):.1f}" x2="{L + pw}" y2="{sy(y):.1f}"/>')
         o.append(f'<text class="muted" x="{L - 8}" y="{sy(y) + 4:.1f}" text-anchor="end">{y:g}</text>')
         y += ystep
-    for i, (label, v) in enumerate(bars):
+    for i, (label, vs) in enumerate(groups):
         cx = L + slot_w * (i + 0.5)
-        top, base = sy(v), T + ph
-        r = min(4, (base - top) / 2)
-        # rounded data-end, square at the baseline
-        o.append(f'<path class="f1" d="M{cx - bw / 2:.1f},{base} V{top + r:.1f} Q{cx - bw / 2:.1f},{top:.1f} {cx - bw / 2 + r:.1f},{top:.1f} '
-                 f'H{cx + bw / 2 - r:.1f} Q{cx + bw / 2:.1f},{top:.1f} {cx + bw / 2:.1f},{top + r:.1f} V{base} Z"/>')
-        o.append(f'<text class="ink2" x="{cx:.1f}" y="{top - 6:.1f}" text-anchor="middle">{v:g} s</text>')
-        o.append(f'<text class="muted" x="{cx:.1f}" y="{base + 18}" text-anchor="middle">{label}</text>')
+        x0 = cx - (n * bw + (n - 1) * 2) / 2          # 2px surface gap between adjacent bars
+        for k, v in enumerate(vs):
+            bx = x0 + k * (bw + 2)
+            if v is None:
+                o.append(f'<text class="muted" x="{bx + bw / 2:.1f}" y="{T + ph - 6}" text-anchor="middle">not run</text>')
+                continue
+            top, base = sy(v), T + ph
+            r = min(4, (base - top) / 2)
+            o.append(f'<path class="f{k + 1}" d="M{bx:.1f},{base} V{top + r:.1f} Q{bx:.1f},{top:.1f} {bx + r:.1f},{top:.1f} '
+                     f'H{bx + bw - r:.1f} Q{bx + bw:.1f},{top:.1f} {bx + bw:.1f},{top + r:.1f} V{base} Z"/>')
+            o.append(f'<text class="ink2" x="{bx + bw / 2:.1f}" y="{top - 6:.1f}" text-anchor="middle">{v:g} s</text>')
+        o.append(f'<text class="muted" x="{cx:.1f}" y="{T + ph + 18}" text-anchor="middle">{label}</text>')
     o.append(f'<line class="axis" x1="{L}" y1="{T + ph}" x2="{L + pw}" y2="{T + ph}"/>')
     o.append(f'<text class="muted" x="16" y="{T + ph / 2}" text-anchor="middle" transform="rotate(-90 16 {T + ph / 2})">{ylabel}</text>')
     o.append("</svg>")
     out.write_text("\n".join(o) + "\n", encoding="utf-8")
 
 
+def per_depth(samples):
+    """Last distinct-state count seen at each BFS depth (machine-independent x axis)."""
+    last = {}
+    for _, depth, distinct, _ in samples:
+        last[depth] = distinct
+    return sorted(last.items())
+
+
 def main() -> None:
     FIGURES.mkdir(exist_ok=True)
 
-    # Figure 1: model checking does not finish, whatever the limits (E1 vs E1b).
-    e1 = parse_log(RESULTS / "E1-model-check.log")["samples"]
-    e1b = parse_log(RESULTS / "E1b-model-check-small.log")["samples"]
+    # Figure 1: BFS growth by depth, upstream vs small config (E1, E1b).
+    e1 = per_depth(parse_log(RESULTS / "E1-model-check.log")["samples"])
+    e1b = per_depth(parse_log(RESULTS / "E1b-model-check-small.log")["samples"])
     line_chart(
-        "BFS model checking: distinct states found (20-minute runs)",
-        "Distinct states found per minute by TLC breadth-first search of MCetcdraft, "
-        "for the upstream configuration and for a smaller one; neither run finished.",
-        [("upstream config", [(t, d) for t, _, d, _ in e1], 1, False),
-         ("small config", [(t, d) for t, _, d, _ in e1b], 2, False)],
-        "minutes since start", "distinct states", "M", FIGURES / "e1-states-over-time.svg",
-        notes=("both stopped at the", "20-min limit, depth 16,", "queue still growing"))
+        "BFS model checking of MCetcdraft: distinct states by search depth",
+        "Distinct states TLC had found when it reached each BFS depth, for the upstream "
+        "configuration and a smaller one. Both runs were stopped after 20 minutes at depth 16.",
+        [("upstream config", [(float(d), s) for d, s in e1], 1, False),
+         ("small config", [(float(d), s) for d, s in e1b], 2, False)],
+        "BFS depth reached", "distinct states", "M", FIGURES / "e1-states-by-depth.svg",
+        notes=("both stopped at 20 min;", "the small config is", "no smaller"))
 
-    # Figure 2: trace validation progress over time (E2, 2026-11-18 runs).
-    runs = [("1,000-line prefix", "E2b-example-trace-prefix1000.log", 1, False),
-            ("2,000-line prefix", "E2c-example-trace-prefix2000.log", 2, False),
-            ("full trace (4,888)", "E2-example-trace.log", 3, True)]
-    series = []
-    for label, name, slot, dashed in runs:
-        s = parse_log(RESULTS / name)["samples"]
-        series.append((label, [(0.0, 0)] + [(t, d) for t, _, d, _ in s], slot, dashed))
+    # Figure 2: full-trace validation, matching only vs upstream checks (E2d, E2f; same session).
+    d = parse_log(RESULTS / "E2d-full-trace-matching-only.log")["samples"]
+    f = parse_log(RESULTS / "E2f-full-trace-upstream-checks.log")["samples"]
     line_chart(
-        "Trace validation of example.ndjson: states matched over time",
-        "Distinct states (about one per trace line) validated per minute for two prefixes and "
-        "the full trace; the full run was stopped at 25 minutes.",
-        series, "minutes since start", "distinct states (≈ trace lines)", "k",
-        FIGURES / "e2-validation-progress.svg",
-        notes=("full run: E1 ran in", "parallel from minute 12;", "stopped at 25 min"))
+        "Validating the full example trace: states matched over time",
+        "Distinct states (about one per trace line) validated per minute, with matching only "
+        "and with the upstream invariants and etcdSpec property; same session, each run alone.",
+        [("matching only", [(0.0, 0)] + [(t, s) for t, _, s, _ in d], 1, False),
+         ("upstream checks", [(0.0, 0)] + [(t, s) for t, _, s, _ in f], 2, False)],
+        "minutes since start", "distinct states (≈ trace lines)", "k",
+        FIGURES / "e2-full-trace-progress.svg",
+        notes=("upstream checks stopped", "at the 60-min limit;", "servers 6-10 join from",
+               "trace line 3,108"),
+        band=(3108 + 110, 4652 + 110, "servers 6-10 join"))
 
-    # Figure 3: E7 ablation, same machine and session (2026-11-24).
-    bars = []
-    for label, name in [("as upstream", "E7c-ablation-full-prefix1000.log"),
-                        ("without etcdSpec", "E7c-ablation-no-etcdSpec-prefix1000.log"),
-                        ("without invariants", "E7c-ablation-no-invariants-prefix1000.log")]:
-        p = RESULTS / name
-        if p.exists() and (sec := parse_log(p)["seconds"]) is not None:
-            bars.append((label, sec))
-    if bars:
-        bar_chart(
-            "Validating the 1,000-line prefix: what the time is spent on",
-            "Wall-clock seconds to validate the first 1,000 lines with the upstream trace config, "
-            "without the etcdSpec property, and without the invariants (same session).",
-            bars, "seconds (same session)", FIGURES / "e7-ablation.svg")
+    # Figure 3: E7 ablation on the 1,000-line prefix, two repeats in one session.
+    names = [("upstream", "full"), ("no etcdSpec", "no-etcdSpec"),
+             ("no invariants", "no-invariants"), ("matching only", "no-both")]
+    groups = []
+    for label, key in names:
+        row = []
+        for prefix in ("E7c-ablation", "E7d-repeat"):
+            p = RESULTS / f"{prefix}-{key}-prefix1000.log"
+            row.append(parse_log(p)["seconds"] if p.exists() else None)
+        groups.append((label, row))
+    bar_chart(
+        "Validating the first 1,000 lines: seconds per configuration",
+        "Wall-clock seconds to validate the 1,000-line prefix with the upstream checks, without "
+        "etcdSpec, without the invariants, and with matching only, in two repeats in one session.",
+        groups, ["run 1", "run 2 (reverse order)"], "seconds (TLC-reported)", FIGURES / "e7-ablation.svg")
 
 
 if __name__ == "__main__":

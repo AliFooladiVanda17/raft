@@ -66,6 +66,32 @@ Invariants in `etcdraft.tla` include `LogInv`, `MoreThanOneLeaderInv`, `Election
 
 ## Results
 
+### At a glance
+
+What each experiment exercises:
+
+```mermaid
+flowchart LR
+    subgraph Spec["TLA+ spec (tla/etcdraft.tla)"]
+        MC["MCetcdraft<br/>+ cfg"]
+        TS["Traceetcdraft<br/>+ cfg"]
+    end
+    MC -- "BFS, 20 min" --> E1["E1 / E1b<br/>no violation,<br/>not exhaustive"]
+    MC -- "simulation, 10 min" --> E1c["E1c<br/>174k behaviours,<br/>no violation"]
+    TR["example.ndjson<br/>4,888 lines"] -- "strip + sort<br/>(as validate.sh)" --> TS
+    TS -- "matching only" --> E2d["E2d: accepted<br/>7.5 min"]
+    TS -- "upstream checks" --> E2f["E2f: 90% in 60 min,<br/>no violation"]
+    TS -- "1,000-line prefix,<br/>4 configs" --> E7["E7: checks cost ~84%<br/>of the time"]
+```
+
+| Figure | Shows |
+|--------|-------|
+| ![BFS distinct states by depth](lab/figures/e1-states-by-depth.svg) | **E1 vs E1b.** Distinct states found by BFS depth, for the upstream and the small config. The x axis is depth, not time, because the two runs were made on different days. The small config is no smaller: the shallow state space is driven by actions the config does not bound. Progress is first sampled at depth 11; earlier levels finished within the first minute. |
+| ![Full-trace validation progress](lab/figures/e2-full-trace-progress.svg) | **E2d vs E2f.** States matched over time for the full trace, with matching only and with the upstream checks, in the same session. The shaded band marks the stretch of the trace where servers 6–10 join; both curves flatten there. |
+| ![Ablation on the 1,000-line prefix](lab/figures/e7-ablation.svg) | **E7.** Seconds (as reported by TLC) to validate the 1,000-line prefix under four configs, in two repeats. Upstream is stable at ≈ 111 s; matching only takes 17 s. The single removals vary between repeats. |
+
+The figures are SVGs generated from the logs in `lab/results/` by [`lab/plot_results.py`](lab/plot_results.py) (`python lab/plot_results.py`). They follow the viewer's light or dark theme. The tables below hold the same numbers. Their times are wall-clock, about 1 s above TLC's own figure because of JVM start-up.
+
 ### E1: bounded model checking of `MCetcdraft` (2026-11-18)
 
 Config `MCetcdraft.cfg` unchanged: `InitServer = {s1,s2,s3}`, `Server = {s1..s4}`, `ReconfigurationLimit = 2`, `MaxTermLimit = 10`, `RequestLimit = 5`, with `SYMMETRY` and `VIEW` and the 8 invariants listed above. BFS, 16 workers, 8 GB heap, stopped by a **20-minute** wall-clock limit. Log: [`lab/results/E1-model-check.log`](lab/results/E1-model-check.log).

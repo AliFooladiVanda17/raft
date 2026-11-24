@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="t d">
+<title id='t'>Validating the first 1,000 lines: seconds per configuration</title><desc id='d'>Wall-clock seconds to validate the 1,000-line prefix with the upstream checks, without etcdSpec, without the invariants, and with matching only, in two repeats in one session.</desc><style>
+  .surface { fill: #fcfcfb; }
+  .grid { stroke: #e1e0d9; stroke-width: 1; }
+  .axis { stroke: #c3c2b7; stroke-width: 1; }
+  .ink { fill: #0b0b0b; }
+  .ink2 { fill: #52514e; }
+  .muted { fill: #898781; }
+  .s1 { stroke: #2a78d6; } .f1 { fill: #2a78d6; }
+  .s2 { stroke: #eb6834; } .f2 { fill: #eb6834; }
+  .s3 { stroke: #1baf7a; } .f3 { fill: #1baf7a; }
+  .ring { stroke: #fcfcfb; }
+  .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .dash { stroke-dasharray: 4 4; }
+  .bandfill { fill: #898781; fill-opacity: 0.10; }
+  text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; }
+  .title { font-size: 14px; font-weight: 600; }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #1a1a19; }
+    .grid { stroke: #2c2c2a; }
+    .axis { stroke: #383835; }
+    .ink { fill: #f0efec; }
+    .ink2 { fill: #c3c2b7; }
+    .s1 { stroke: #3987e5; } .f1 { fill: #3987e5; }
+    .s2 { stroke: #d95926; } .f2 { fill: #d95926; }
+    .s3 { stroke: #199e70; } .f3 { fill: #199e70; }
+    .ring { stroke: #1a1a19; }
+  }
+</style>
+<rect class="surface" width="720" height="340" rx="8"/>
+<text class="title ink" x="70" y="24">Validating the first 1,000 lines: seconds per configuration</text>
+<rect class="f1" x="70" y="38" width="12" height="12" rx="2"/>
+<text class="ink2" x="88" y="48">run 1</text>
+<rect class="f2" x="141" y="38" width="12" height="12" rx="2"/>
+<text class="ink2" x="159" y="48">run 2 (reverse order)</text>
+<line class="grid" x1="70" y1="280.0" x2="690" y2="280.0"/>
+<text class="muted" x="62" y="284.0" text-anchor="end">0</text>
+<line class="grid" x1="70" y1="238.0" x2="690" y2="238.0"/>
+<text class="muted" x="62" y="242.0" text-anchor="end">25</text>
+<line class="grid" x1="70" y1="196.0" x2="690" y2="196.0"/>
+<text class="muted" x="62" y="200.0" text-anchor="end">50</text>
+<line class="grid" x1="70" y1="154.0" x2="690" y2="154.0"/>
+<text class="muted" x="62" y="158.0" text-anchor="end">75</text>
+<line class="grid" x1="70" y1="112.0" x2="690" y2="112.0"/>
+<text class="muted" x="62" y="116.0" text-anchor="end">100</text>
+<line class="grid" x1="70" y1="70.0" x2="690" y2="70.0"/>
+<text class="muted" x="62" y="74.0" text-anchor="end">125</text>
+<path class="f1" d="M102.5,280 V95.8 Q102.5,91.8 106.5,91.8 H142.5 Q146.5,91.8 146.5,95.8 V280 Z"/>
+<text class="ink2" x="124.5" y="85.8" text-anchor="middle">112 s</text>
+<path class="f2" d="M148.5,280 V99.2 Q148.5,95.2 152.5,95.2 H188.5 Q192.5,95.2 192.5,99.2 V280 Z"/>
+<text class="ink2" x="170.5" y="89.2" text-anchor="middle">110 s</text>
+<text class="muted" x="147.5" y="298" text-anchor="middle">upstream</text>
+<path class="f1" d="M257.5,280 V213.4 Q257.5,209.4 261.5,209.4 H297.5 Q301.5,209.4 301.5,213.4 V280 Z"/>
+<text class="ink2" x="279.5" y="203.4" text-anchor="middle">42 s</text>
+<path class="f2" d="M303.5,280 V184.9 Q303.5,180.9 307.5,180.9 H343.5 Q347.5,180.9 347.5,184.9 V280 Z"/>
+<text class="ink2" x="325.5" y="174.9" text-anchor="middle">59 s</text>
+<text class="muted" x="302.5" y="298" text-anchor="middle">no etcdSpec</text>
+<path class="f1" d="M412.5,280 V243.7 Q412.5,239.7 416.5,239.7 H452.5 Q456.5,239.7 456.5,243.7 V280 Z"/>
+<text class="ink2" x="434.5" y="233.7" text-anchor="middle">24 s</text>
+<path class="f2" d="M458.5,280 V173.1 Q458.5,169.1 462.5,169.1 H498.5 Q502.5,169.1 502.5,173.1 V280 Z"/>
+<text class="ink2" x="480.5" y="163.1" text-anchor="middle">66 s</text>
+<text class="muted" x="457.5" y="298" text-anchor="middle">no invariants</text>
+<text class="muted" x="589.5" y="274" text-anchor="middle">not run</text>
+<path class="f2" d="M613.5,280 V255.4 Q613.5,251.4 617.5,251.4 H653.5 Q657.5,251.4 657.5,255.4 V280 Z"/>
+<text class="ink2" x="635.5" y="245.4" text-anchor="middle">17 s</text>
+<text class="muted" x="612.5" y="298" text-anchor="middle">matching only</text>
+<line class="axis" x1="70" y1="280" x2="690" y2="280"/>
+<text class="muted" x="16" y="175.0" text-anchor="middle" transform="rotate(-90 16 175.0)">seconds (TLC-reported)</text>
+</svg>
