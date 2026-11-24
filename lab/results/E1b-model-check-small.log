@@ -1,0 +1,64 @@
+TLC2 Version 2026.11.15.002146 (rev: bc1b506)
+Running breadth-first search Model-Checking with fp 81 and seed 7246565822536341173 with 16 workers on 20 cores with 7282MB heap and 64MB offheap memory [pid: 22068] (Windows 11 10.0 amd64, Oracle Corporation 25.0.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file D:\Formal Verification\etcd-raft\tla\MCetcdraft.tla
+Parsing file D:\Formal Verification\etcd-raft\tla\etcdraft.tla
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-3758379120162875795\_TLCTrace.tla (jar:file:/D:/Formal%20Verification/tools/tla/tla2tools-1.8.0.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-3758379120162875795\Naturals.tla (jar:file:/D:/Formal%20Verification/tools/tla/tla2tools-1.8.0.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-3758379120162875795\Integers.tla (jar:file:/D:/Formal%20Verification/tools/tla/tla2tools-1.8.0.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-3758379120162875795\Bags.tla (jar:file:/D:/Formal%20Verification/tools/tla/tla2tools-1.8.0.jar!/tla2sany/StandardModules/Bags.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-3758379120162875795\FiniteSets.tla (jar:file:/D:/Formal%20Verification/tools/tla/tla2tools-1.8.0.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-3758379120162875795\Sequences.tla (jar:file:/D:/Formal%20Verification/tools/tla/tla2tools-1.8.0.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-3758379120162875795\SequencesExt.tla (jar:file:/D:/Formal%20Verification/tools/tla/CommunityModules-deps-202611060952.jar!/SequencesExt.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-3758379120162875795\FiniteSetsExt.tla (jar:file:/D:/Formal%20Verification/tools/tla/CommunityModules-deps-202611060952.jar!/FiniteSetsExt.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-3758379120162875795\BagsExt.tla (jar:file:/D:/Formal%20Verification/tools/tla/CommunityModules-deps-202611060952.jar!/BagsExt.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-3758379120162875795\TLC.tla (jar:file:/D:/Formal%20Verification/tools/tla/tla2tools-1.8.0.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-3758379120162875795\Folds.tla (jar:file:/D:/Formal%20Verification/tools/tla/CommunityModules-deps-202611060952.jar!/Folds.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-3758379120162875795\Functions.tla (jar:file:/D:/Formal%20Verification/tools/tla/CommunityModules-deps-202611060952.jar!/Functions.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-3758379120162875795\TLCExt.tla (jar:file:/D:/Formal%20Verification/tools/tla/tla2tools-1.8.0.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Bags
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Folds
+Semantic processing of module Functions
+Semantic processing of module FiniteSetsExt
+Semantic processing of module TLC
+Semantic processing of module SequencesExt
+Semantic processing of module BagsExt
+Semantic processing of module etcdraft
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module MCetcdraft
+Linting of module Folds
+Linting of module Functions
+Linting of module FiniteSetsExt
+Linting of module SequencesExt
+Linting of module BagsExt
+Linting of module etcdraft
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module MCetcdraft
+Starting... (2026-11-24 19:01:46)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-11-24 19:01:46.
+Progress(11) at 2026-11-24 19:01:49: 234,020 states generated (234,020 s/min), 57,343 distinct states found (57,343 ds/min), 41,706 states left on queue.
+Progress(14) at 2026-11-24 19:02:49: 4,884,689 states generated (4,650,669 s/min), 1,102,290 distinct states found (1,044,947 ds/min), 790,698 states left on queue.
+Progress(14) at 2026-11-24 19:03:49: 7,176,803 states generated (2,292,114 s/min), 1,604,131 distinct states found (501,841 ds/min), 1,150,007 states left on queue.
+Progress(14) at 2026-11-24 19:04:49: 10,252,753 states generated (3,075,950 s/min), 2,252,812 distinct states found (648,681 ds/min), 1,607,676 states left on queue.
+Progress(14) at 2026-11-24 19:05:49: 13,152,192 states generated (2,899,439 s/min), 2,870,269 distinct states found (617,457 ds/min), 2,046,203 states left on queue.
+Progress(15) at 2026-11-24 19:06:49: 16,942,606 states generated (3,790,414 s/min), 3,681,100 distinct states found (810,831 ds/min), 2,624,564 states left on queue.
+Progress(15) at 2026-11-24 19:07:49: 20,112,159 states generated (3,169,553 s/min), 4,373,142 distinct states found (692,042 ds/min), 3,121,140 states left on queue.
+Progress(15) at 2026-11-24 19:08:49: 25,639,211 states generated (5,527,052 s/min), 5,520,748 distinct states found (1,147,606 ds/min), 3,935,140 states left on queue.
+Progress(15) at 2026-11-24 19:09:49: 28,902,462 states generated (3,263,251 s/min), 6,182,725 distinct states found (661,977 ds/min), 4,400,010 states left on queue.
+Progress(15) at 2026-11-24 19:10:49: 31,690,794 states generated (2,788,332 s/min), 6,738,429 distinct states found (555,704 ds/min), 4,789,320 states left on queue.
+Progress(15) at 2026-11-24 19:11:49: 34,503,940 states generated (2,813,146 s/min), 7,304,032 distinct states found (565,603 ds/min), 5,184,119 states left on queue.
+Progress(15) at 2026-11-24 19:12:49: 37,134,871 states generated (2,630,931 s/min), 7,851,255 distinct states found (547,223 ds/min), 5,568,543 states left on queue.
+Progress(15) at 2026-11-24 19:13:49: 39,947,739 states generated (2,812,868 s/min), 8,434,612 distinct states found (583,357 ds/min), 5,982,099 states left on queue.
+Progress(15) at 2026-11-24 19:14:49: 42,774,333 states generated (2,826,594 s/min), 9,018,069 distinct states found (583,457 ds/min), 6,393,653 states left on queue.
+Progress(15) at 2026-11-24 19:15:49: 45,620,979 states generated (2,846,646 s/min), 9,602,459 distinct states found (584,390 ds/min), 6,805,726 states left on queue.
+Progress(16) at 2026-11-24 19:16:49: 53,940,194 states generated (8,319,215 s/min), 11,275,208 distinct states found (1,672,749 ds/min), 7,989,342 states left on queue.
+Progress(16) at 2026-11-24 19:17:49: 64,116,564 states generated (10,176,370 s/min), 13,428,762 distinct states found (2,153,554 ds/min), 9,522,575 states left on queue.
+Progress(16) at 2026-11-24 19:18:49: 69,188,834 states generated (5,072,270 s/min), 14,481,271 distinct states found (1,052,509 ds/min), 10,273,230 states left on queue.
+Progress(16) at 2026-11-24 19:19:49: 72,344,705 states generated (3,155,871 s/min), 15,139,271 distinct states found (658,000 ds/min), 10,742,982 states left on queue.
+Progress(16) at 2026-11-24 19:20:49: 80,914,628 states generated (8,569,923 s/min), 16,872,535 distinct states found (1,733,264 ds/min), 11,966,786 states left on queue.

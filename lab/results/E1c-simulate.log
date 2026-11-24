@@ -1,0 +1,53 @@
+TLC2 Version 2026.11.15.002146 (rev: bc1b506)
+Running Random Simulation with seed 1 with 16 workers on 20 cores with 7282MB heap and 64MB offheap memory [pid: 33272] (Windows 11 10.0 amd64, Oracle Corporation 25.0.1 64bit).
+Parsing file D:\Formal Verification\etcd-raft\tla\MCetcdraft.tla
+Parsing file D:\Formal Verification\etcd-raft\tla\etcdraft.tla
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-1418843226447778744\_TLCTrace.tla (jar:file:/D:/Formal%20Verification/tools/tla/tla2tools-1.8.0.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-1418843226447778744\Naturals.tla (jar:file:/D:/Formal%20Verification/tools/tla/tla2tools-1.8.0.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-1418843226447778744\Integers.tla (jar:file:/D:/Formal%20Verification/tools/tla/tla2tools-1.8.0.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-1418843226447778744\Bags.tla (jar:file:/D:/Formal%20Verification/tools/tla/tla2tools-1.8.0.jar!/tla2sany/StandardModules/Bags.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-1418843226447778744\FiniteSets.tla (jar:file:/D:/Formal%20Verification/tools/tla/tla2tools-1.8.0.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-1418843226447778744\Sequences.tla (jar:file:/D:/Formal%20Verification/tools/tla/tla2tools-1.8.0.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-1418843226447778744\SequencesExt.tla (jar:file:/D:/Formal%20Verification/tools/tla/CommunityModules-deps-202611060952.jar!/SequencesExt.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-1418843226447778744\FiniteSetsExt.tla (jar:file:/D:/Formal%20Verification/tools/tla/CommunityModules-deps-202611060952.jar!/FiniteSetsExt.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-1418843226447778744\BagsExt.tla (jar:file:/D:/Formal%20Verification/tools/tla/CommunityModules-deps-202611060952.jar!/BagsExt.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-1418843226447778744\TLC.tla (jar:file:/D:/Formal%20Verification/tools/tla/tla2tools-1.8.0.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-1418843226447778744\Folds.tla (jar:file:/D:/Formal%20Verification/tools/tla/CommunityModules-deps-202611060952.jar!/Folds.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-1418843226447778744\Functions.tla (jar:file:/D:/Formal%20Verification/tools/tla/CommunityModules-deps-202611060952.jar!/Functions.tla)
+Parsing file C:\Users\Lenovo\AppData\Local\Temp\tlc-1418843226447778744\TLCExt.tla (jar:file:/D:/Formal%20Verification/tools/tla/tla2tools-1.8.0.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Bags
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Folds
+Semantic processing of module Functions
+Semantic processing of module FiniteSetsExt
+Semantic processing of module TLC
+Semantic processing of module SequencesExt
+Semantic processing of module BagsExt
+Semantic processing of module etcdraft
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module MCetcdraft
+Linting of module Folds
+Linting of module Functions
+Linting of module FiniteSetsExt
+Linting of module SequencesExt
+Linting of module BagsExt
+Linting of module etcdraft
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module MCetcdraft
+Starting... (2026-11-24 20:57:22)
+Computed 1 initial states...
+Finished computing initial states: 1 distinct state generated at 2026-11-24 20:57:22.
+Progress: 2080690 states checked, 19861 traces generated (trace length: mean=58, var(x)=1766, sd=42)
+Progress: 4074987 states checked, 38888 traces generated (trace length: mean=58, var(x)=1765, sd=42)
+Progress: 6021304 states checked, 57463 traces generated (trace length: mean=58, var(x)=1765, sd=42)
+Progress: 8989128 states checked, 85774 traces generated (trace length: mean=58, var(x)=1764, sd=42)
+Progress: 11356448 states checked, 108350 traces generated (trace length: mean=58, var(x)=1764, sd=42)
+Progress: 13179611 states checked, 125741 traces generated (trace length: mean=58, var(x)=1764, sd=42)
+Progress: 14993363 states checked, 143049 traces generated (trace length: mean=58, var(x)=1764, sd=42)
+Progress: 16585711 states checked, 158236 traces generated (trace length: mean=58, var(x)=1764, sd=42)
+Progress: 18235263 states checked, 173975 traces generated (trace length: mean=58, var(x)=1764, sd=42)

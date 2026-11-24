@@ -1,0 +1,13 @@
+diff --git a/tla/Traceetcdraft.tla b/tla/Traceetcdraft.tla
+index ccbae2d..d575c63 100644
+--- a/tla/Traceetcdraft.tla
++++ b/tla/Traceetcdraft.tla
+@@ -63,7 +63,7 @@ BootstrapLogIndicesForServer(i) ==
+     IN 
+         { k \in FirstBootstrapLogIndex..LastBootstrapLogIndexUpperBound: TraceLog[k].event.nid = i }
+             
+-BootstrapLogIndices == UNION { BootstrapLogIndicesForServer(i): i \in Server }
++BootstrapLogIndices == TLCEval(UNION { BootstrapLogIndicesForServer(i): i \in Server })
+ 
+ LastBootstrapLog == [ i \in Server |-> TraceLog[Max(BootstrapLogIndicesForServer(i))] ]
+ 
