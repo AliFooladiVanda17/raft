@@ -84,11 +84,17 @@ flowchart LR
     TS -- "1,000-line prefix,<br/>4 configs" --> E7["E7: checks cost ~84%<br/>of the time"]
 ```
 
-| Figure | Shows |
-|--------|-------|
-| ![BFS distinct states by depth](lab/figures/e1-states-by-depth.svg) | **E1 vs E1b.** Distinct states found by BFS depth, for the upstream and the small config. The x axis is depth, not time, because the two runs were made on different days. The small config is no smaller: the shallow state space is driven by actions the config does not bound. Progress is first sampled at depth 11; earlier levels finished within the first minute. |
-| ![Full-trace validation progress](lab/figures/e2-full-trace-progress.svg) | **E2d vs E2f.** States matched over time for the full trace, with matching only and with the upstream checks, in the same session. The shaded band marks the stretch of the trace where servers 6–10 join; both curves flatten there. |
-| ![Ablation on the 1,000-line prefix](lab/figures/e7-ablation.svg) | **E7.** Seconds (as reported by TLC) to validate the 1,000-line prefix under four configs, in two repeats. Upstream is stable at ≈ 111 s; matching only takes 17 s. The single removals vary between repeats. |
+![BFS distinct states by depth](lab/figures/e1-states-by-depth.svg)
+
+**Figure 1 (E1 vs E1b).** Distinct states found by BFS depth, for the upstream and the small config. The x axis is depth, not time, because the two runs were made on different days. The small config is no smaller: the shallow state space is driven by actions the config does not bound. Progress is first sampled at depth 11; earlier levels finished within the first minute.
+
+![Full-trace validation progress](lab/figures/e2-full-trace-progress.svg)
+
+**Figure 2 (E2d vs E2f).** States matched over time for the full trace, with matching only and with the upstream checks, in the same session. The shaded band marks the stretch of the trace where servers 6–10 join; both curves flatten there.
+
+![Ablation on the 1,000-line prefix](lab/figures/e7-ablation.svg)
+
+**Figure 3 (E7).** Seconds (as reported by TLC) to validate the 1,000-line prefix under four configs, in two repeats. Upstream is stable at ≈ 111 s; matching only takes 17 s. The single removals vary between repeats.
 
 The figures are SVGs generated from the logs in `lab/results/` by [`lab/plot_results.py`](lab/plot_results.py) (`python lab/plot_results.py`). They follow the viewer's light or dark theme. The tables below hold the same numbers. Their times are wall-clock, about 1 s above TLC's own figure because of JVM start-up.
 
